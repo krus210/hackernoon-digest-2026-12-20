@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HackerNoon AI Digest — 2026-12-20</title>
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style data-reading-theme="v1">
+/* Книжная тема дайджестов v1. Описание и примеры: reading-theme.md. Вставляет apply-reading-theme.py. */
+:root{
+  --bg:#f5f0e8; --card:#fffdf9; --ink:#2b2826; --muted:#6b655f; --faint:#9a938b;
+  --line:#e8dfd2; --accent:#b0603d; --accent-soft:#f7e4d7; --sage:#4d6a50; --sage-soft:#e3ede2;
+  --lav-soft:#ebe7f5; --sky-soft:#e2ecf3; --code:#f1eae0;
+  --r:22px; --gap:12px;
+  --sans:"Golos Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--sans);overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 16px}
+h2{font-size:30px;line-height:1.15;font-weight:700}
+h3{font-size:24px;line-height:1.25;font-weight:700}
+h3 a{color:inherit}
+h4{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--accent)}
+code,.k{font-family:var(--mono);font-size:.86em;background:var(--code);color:#5b4636;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+pre{background:var(--code);border-radius:12px;padding:12px 14px;overflow:auto;font-size:14px}
+pre code{background:none;padding:0}
+.accent,.em{color:var(--accent)}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+#progress,.dot,.lk,.shot .zoom:not(button),.rv-hide{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+
+/* Layout */
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{display:block}
+section{margin:0 auto}
+footer{text-align:center;color:var(--faint);font-size:14px;padding:48px 20px 64px}
+
+/* Navigation: one line, scrolls sideways on phones */
+nav{position:sticky;top:0;z-index:40;background:rgba(245,240,232,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px}
+.nav-links a:hover{text-decoration:none;color:var(--ink)}
+.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-links small{color:var(--faint);margin-left:3px}
+
+/* Hero */
+.hero{padding-top:44px;padding-bottom:8px}
+header.hero:not(.wrap){max-width:none;padding-left:0;padding-right:0}
+.eyebrow{display:inline-block;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 4px}
+.sub,.hero>.lead,.hero .wrap>.lead{font-size:19px;line-height:1.55;color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--muted)}
+.chip b{color:var(--ink)}
+
+/* Blocks: white rounded panels on pastel background */
+.talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.radar-wrap,.filtered{background:var(--card);border-radius:var(--r);padding:28px 32px;margin:0 0 var(--gap)}
+.talk .lab,.box h2{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 8px;letter-spacing:0}
+.talk p:last-child,.box>*:last-child{margin-bottom:0}
+
+/* Section heads */
+.shead{display:flex;align-items:center;gap:12px;margin:56px 0 18px}
+.shead .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:16px}
+.shead .count{color:var(--faint);font-size:16px;font-weight:600}
+section>.lead,.wrap>.lead,.topic-intro .lead{color:var(--muted);font-size:17px;margin:-6px 0 18px}
+.topic-intro{margin:0}
+.grid,.tricks,.items,.watch{display:block}
+
+/* Card anatomy */
+.trick-head,.item-head,.card-top{display:block;margin:0 0 6px}
+.tnum{display:block;color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+.card-top{color:var(--faint);font-size:14px}
+.card-top span{margin-right:8px}
+.who,.byline,.card .meta,.date,.srcline{color:var(--muted);font-size:14.5px}
+.who,.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 18px}
+.byline span{color:var(--faint)}
+.au{font-weight:600}
+.src-tag,.rt,.lbl{color:var(--faint)}
+.cat,.tag{display:inline-block;background:var(--lav-soft);color:#5a5470;border-radius:999px;padding:1px 10px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.card .meta{background:none;padding:0;border-radius:0;margin:8px 0 6px}
+.orig{color:var(--faint);font-size:14.5px;font-style:italic;margin-bottom:12px}
+.lead-in,.gist,.copy p,.about p{font-size:17.5px}
+.problem{font-weight:400}
+.lab,.try-lab,.point-label,.flow-label,.apply-panel h4,.why b,.risk b,.gap b{display:block;font-size:15px;font-weight:600;color:var(--accent);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.why b,.risk b,.gap b{display:inline;margin:0}
+.about,.key{margin:0 0 16px}
+.try,.apply-panel{background:var(--accent-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.try ul,.apply-panel ol{margin-bottom:0}
+.measure{color:var(--muted)}
+.key-point{display:block;background:var(--sage-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.key-point .point-label{color:var(--sage)}
+.key-point strong{display:block;font-size:18px;line-height:1.4;margin:0 0 6px}
+.key-point p{margin:0;color:var(--ink)}
+.flow-block{margin:18px 0}
+.flow-label span{color:var(--faint);font-weight:400}
+.mini-flow{list-style:none;padding:0;counter-reset:none}
+.mini-flow li{display:flex;gap:12px;align-items:baseline}
+.flow-index{color:var(--accent);font-weight:700;font-size:14px;min-width:22px}
+.apply-caption{color:var(--muted)}
+.why,.risk,.gap{margin:14px 0}
+.risk,.gap{color:var(--muted)}
+.srcline{margin-top:10px}
+details{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";}
+details[open] summary::before{content:"− ";}
+details[open] summary{margin-bottom:10px}
+summary span{display:none}
+dl{margin:0}
+dt{font-weight:600;color:var(--accent);font-size:15px;margin-top:10px}
+dd{margin:2px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
+.links a{font-weight:600}
+.links svg,.src svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-1px;margin-right:4px}
+
+/* Figures */
+figure{margin:20px 0;max-width:100%}
+.shot{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;margin-inline:auto}
+.shot img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto}
+.shot .badge{position:absolute;top:8px;left:8px;background:rgba(255,253,249,.92);color:var(--muted);font-size:12px;padding:2px 9px;border-radius:999px}
+button.zoom{all:unset;display:block;width:100%;cursor:zoom-in}
+button.zoom span{display:none}
+figcaption{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:8px}
+figcaption b{color:var(--ink)}
+.figbar{color:var(--muted);font-size:14px}
+
+/* Watch / radar / plan / meta */
+.watch-item h4{margin:0 0 4px}
+.watch-item .who{margin:4px 0 10px}
+.watch-item p:last-of-type{margin-bottom:8px}
+.watch-item .src{font-weight:600}
+.radar{margin:0;padding-left:20px}
+.radar li{margin-bottom:12px}
+.radar a{text-decoration:none!important}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;user-select:none}
+.check .box{width:22px;height:22px;flex:0 0 auto;border:2px solid var(--faint);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:none;padding:0}
+.check .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.check.done .box{background:var(--sage);border-color:var(--sage)}
+.check.done .box svg{opacity:1}
+.check.done .txt{color:var(--faint);text-decoration:line-through}
+.check .txt{flex:1}
+.check .when{color:var(--muted);font-size:13px;background:var(--sky-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.review-box label{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.review-box label:last-child{margin-bottom:0}
+.review-box input[type=checkbox]{width:20px;height:20px;margin-top:4px;accent-color:var(--sage);flex:0 0 auto}
+.meta{font-size:14.5px;color:var(--muted)}
+.meta>div{margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.funnel{color:var(--muted)}
+.filtered{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14.5px;color:var(--muted)}
+.plan{background:var(--card);border-radius:var(--r);padding:24px 28px 24px 48px}
+.top5{padding-left:22px;margin:0}
+.top5 li span{display:block;color:var(--muted);font-size:15px}
+.toc{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc b{color:var(--faint);font-weight:600}
+
+/* Search and filters */
+.toolbar,.tools-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.search-label{display:block;width:100%}
+.search-label span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=search],.search{width:100%;flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.flt,.reset{font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--bg);color:var(--muted);cursor:pointer}
+.box .flt{background:var(--bg)}
+.flt.on{background:var(--accent);color:#fff}
+.reset{background:none;color:var(--accent);font-weight:600}
+.result,.found,.empty{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+
+/* Desktop sidebar (AI Engineering list) */
+.side{display:none}
+@media (min-width:1320px){
+  .side{display:block;position:fixed;left:24px;top:84px;width:250px;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px;line-height:1.4;scrollbar-width:thin}
+  .side ol{padding-left:22px;margin:0}
+  .side li{margin-bottom:8px}
+  .side a{color:var(--muted)}
+}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 32px;overflow:auto;cursor:zoom-out}
+#lb.on,#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:78vh;border-radius:12px;background:#fff}
+#lbbox,.lbinner{max-width:94vw;background:#fff;border-radius:12px;overflow:auto;max-height:calc(100vh - 140px)}
+#lbbox img,.lbinner img{display:block;width:100%;height:auto;max-width:100%;max-height:none;border-radius:0}
+#lb .lbcap{color:#f5f0e8;font-size:14.5px;line-height:1.5;margin-top:14px;max-width:760px;text-align:center}
+#lb .lbbtn,#lb .lbsrc{margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
+#lb .lbbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#lb .close{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:26px;line-height:44px;text-align:center;cursor:pointer;padding:0}
+
+/* Phones */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  h1{font-size:31px}
+  h2{font-size:25px}
+  h3{font-size:21px}
+  .sub,.hero>.lead,.hero .wrap>.lead{font-size:17px}
+  .talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.filtered{padding:20px 18px;border-radius:18px}
+  .try,.apply-panel,.key-point{padding:14px 16px;margin-left:-4px;margin-right:-4px}
+  .lead-in,.gist,.copy p,.about p{font-size:17px}
+  .shead{margin-top:40px}
+  .plan{padding:20px 18px 20px 38px}
+  .nav-in{padding:8px 12px;gap:10px}
+  .brand{font-size:14px}
+  .check{padding:12px 14px}
+  .check{flex-wrap:wrap}
+  .check .when{margin-left:34px}
+  figure{margin:16px -6px}
+  article .about,article .key{padding:0!important;background:none!important;border:0!important}
+}
+</style>
+
+<style data-visual-html-responsive="v1">
+:root {
+  --page-gutter: 22px;
+  --gutter: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: visible !important;
+}
+
+.wrap,
+.nav-in,
+footer,
+[data-mobile-container] {
+  width: 100% !important;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter) !important;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+.grid > *,
+.hero-grid > *,
+.split > *,
+.quotes > *,
+.checks > *,
+.facts > *,
+.tools > *,
+.debate > *,
+.nav-links,
+.navlinks,
+.shead > *,
+.sec-head > *,
+.tl-item,
+.timeline > *,
+[data-mobile-stack] > * {
+  min-width: 0;
+}
+
+img,
+video,
+audio,
+canvas,
+iframe,
+figure {
+  max-width: 100% !important;
+}
+
+img,
+video,
+canvas {
+  height: auto;
+}
+
+video,
+audio,
+iframe {
+  display: block;
+  width: 100% !important;
+}
+
+iframe {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+svg {
+  max-width: 100%;
+}
+
+pre,
+table,
+.tbl,
+[data-mobile-scroll] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+table,
+.tbl {
+  display: block;
+}
+
+[data-mobile-scroll] > svg {
+  width: 640px !important;
+  min-width: 640px !important;
+  max-width: none !important;
+  height: auto;
+}
+
+.k,
+.srcline,
+.srcline code,
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.tc,
+.t,
+.timecode,
+.trick-head h3,
+.item-head h3,
+.check .txt,
+.talk p,
+.trick p,
+.trick li,
+.item p,
+.item li,
+.card p,
+.card li,
+.quote .q,
+.quote .ru,
+blockquote .ru,
+.tl-item p,
+.timeline p,
+.deb li,
+.callout,
+.fact .d,
+.tool .desc,
+[data-mobile-copy],
+[data-mobile-copy] p,
+[data-mobile-copy] li,
+[data-mobile-copy] dd,
+[data-mobile-wrap],
+code:not(pre code),
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.links .src {
+  max-width: 100%;
+}
+
+.src,
+.links .src {
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 18px;
+    --gutter: 18px;
+    --radius: 14px;
+  }
+
+  .nav-in,
+  nav .wrap {
+    min-height: 60px;
+    height: auto !important;
+    gap: 8px !important;
+    padding-block: 8px !important;
+  }
+
+  .brand,
+  .navbrand {
+    display: none !important;
+  }
+
+  .nav-links,
+  .navlinks {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-bottom: 2px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-links::-webkit-scrollbar,
+  .navlinks::-webkit-scrollbar {
+    display: block;
+    height: 2px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  [data-seek] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  a[data-seek],
+  button[data-seek],
+  span[data-seek] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a,
+  .navlinks a {
+    flex: 0 0 auto;
+    padding: 9px 8px !important;
+  }
+
+  section {
+    padding-block: 52px 36px !important;
+    scroll-margin-top: 56px !important;
+  }
+
+  header.hero,
+  .hero {
+    padding-block: 24px 24px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.1;
+    margin-top: 18px;
+  }
+
+  .g2,
+  .g3,
+  .g4,
+  .grid:not(.g2):not(.g3):not(.g4),
+  .hero-grid,
+  .split,
+  .quotes,
+  .checks,
+  .facts,
+  .tools,
+  .debate,
+  [data-mobile-stack="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-mobile-stack="flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]):has(> svg[viewBox]) {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]) {
+    width: 640px !important;
+    min-width: 640px !important;
+    max-width: none !important;
+    height: auto;
+  }
+
+  .talk,
+  .trick,
+  .item,
+  .card,
+  .quote,
+  .fact,
+  .check:not(ul),
+  .check > li,
+  .deb,
+  .thesis,
+  .thesis-card,
+  blockquote,
+  .callout,
+  [data-mobile-card] {
+    padding: 20px 18px !important;
+  }
+
+  blockquote {
+    margin-inline: 0 !important;
+  }
+
+  .trick-head,
+  .item-head,
+  .shead,
+  .sec-head,
+  .code .bar,
+  .tl-head,
+  blockquote footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .shead,
+  .sec-head {
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+  }
+
+  .shead h2,
+  .sec-head h2 {
+    font-size: 24px !important;
+  }
+
+  .shead .src,
+  .sec-head .src {
+    margin-left: 0 !important;
+  }
+
+  .trick-head .tnum,
+  .item-head .tnum {
+    min-width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .trick-head h3,
+  .item-head h3 {
+    padding-top: 4px;
+    font-size: 20px;
+  }
+
+  .who {
+    padding-left: 0;
+  }
+
+  .about,
+  .key,
+  .try,
+  .risk {
+    padding: 15px 16px;
+  }
+
+  .hero .sub,
+  .hero .lede,
+  .hero .lead,
+  .lead,
+  .lede,
+  .sec-sub,
+  .talk p,
+  .trick p,
+  .trick li,
+  .item p,
+  .item li,
+  .card p,
+  .card li,
+  .quote .q,
+  .quote .ru,
+  blockquote .ru,
+  .tl-item p,
+  .timeline p,
+  .check .txt,
+  .check > li,
+  .deb li,
+  .callout,
+  .fact .d,
+  .tool .desc,
+  .watch-item p,
+  [data-mobile-copy],
+  [data-mobile-copy] p,
+  [data-mobile-copy] li,
+  [data-mobile-copy] dd {
+    font-size: 16px !important;
+  }
+
+  .fact {
+    align-items: flex-start;
+  }
+
+  .fact .v {
+    min-width: 0 !important;
+  }
+
+  .tl {
+    padding-left: 24px;
+  }
+
+  .tl-thumbs .shot {
+    width: 100% !important;
+  }
+
+  .links {
+    align-items: stretch;
+  }
+
+  .links .src {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+
+  .check:not(ul) {
+    flex-wrap: wrap;
+  }
+
+  .check .txt {
+    flex: 1 1 220px;
+  }
+
+  #lb,
+  .lightbox {
+    padding: 16px !important;
+  }
+
+  footer {
+    padding-block: 36px 60px !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav><div class="nav-in">
+  <div class="brand"><span class="dot"></span>HackerNoon Weekly · AI</div>
+  <div class="nav-links">
+    <a href="#talk">О&nbsp;чём&nbsp;пишут</a><a href="#tricks">Статьи</a><a href="#watch">На&nbsp;заметку</a><a href="#plan">План</a>
+  </div>
+</div></nav>
+
+<header class="wrap hero">
+  <span class="eyebrow">● HACKERNOON WEEKLY DIGEST · AI / AGENTS / LLM</span>
+  <h1>AI-статьи недели с HackerNoon</h1>
+  <p class="sub">Разборы, рецепты и инструменты по LLM и агентам, которые можно применить: о чём статья, что в ней главное и что попробовать за вечер.</p>
+  <div class="chips">
+    <span class="chip">🗓 окно <b>2026-12-14 — 2026-12-20</b></span>
+    <span class="chip">⚡ статей: <b>10</b></span>
+    <span class="chip">👀 на заметку: <b>4</b></span>
+    <span class="chip">📡 отсканировано: <b>193</b></span>
+  </div>
+  <div class="talk rv" id="talk">
+    <div class="lab">📝 О чём пишут на этой неделе</div>
+    <p>Авторы недели <span class="accent">меряют привычные советы об агентах</span> и часто их поправляют. Простаивающие MCP-серверы в Claude Code почти не занимают контекст, а CLI выигрывает на пакетных задачах. Юнит-тесты со стопроцентным покрытием пропустили все пять подсаженных багов в кэше. Симлинк <code>node_modules</code> в worktree уводит импорты в основную копию проекта. Вторая линия — <span class="accent">что остаётся после агента на диске</span>: по логам Claude Code можно посчитать стоимость работы, а в файле разрешений иногда остаются пароли.</p>
+  </div>
+  <p class="lead rv">Как отбирали: за неделю собраны 193 статьи, из них 69 по тегам относятся к AI-инженерии. Сбор прошёл ранним утром 20 декабря, поэтому публикаций этого дня в выборке ещё нет. Мы оценили 72 статьи: 41 отсеяли по заголовку и описанию, 31 прочитали целиком. Двенадцать лучших проверили на ошибки и пробелы отдельные читатели. В карточки вошли десять, ещё четыре статьи — в разделе «На что обратить внимание». Материалы прошлого выпуска повторно не публикуем.</p>
+</header>
+
+<section id="tricks" class="wrap">
+  <div class="shead rv"><span class="num">⚡</span><h2>Главные статьи недели</h2></div>
+  <div class="tricks">
+    <article class="trick rv" id="trick-1" data-card-id="mcp-vs-cli-for-ai-agents-what-70-claude-code-runs-ac-5afdba1">
+      <div class="trick-head"><span class="tnum">01</span><h3>MCP или CLI для агента: 70 запусков Claude Code показали почти равную цену</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/mcp-vs-cli-for-ai-agents-what-70-claude-code-runs-actually-showed" target="_blank" rel="noopener">✍ Viktor Tr</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈10 мин</span><span class="cat">mcp</span><span class="cat">claude-code</span><span class="cat">cli</span></div>
+      <div class="about"><div class="lab">О чём</div><p>MCP-серверы часто советуют убрать: описания инструментов якобы съедают контекст, даже когда агент их не вызывает. Автор сделал один и тот же трекер задач в двух видах, MCP-сервером и CLI с коротким skill (файлом-инструкцией для агента), и прогнал на Haiku и Sonnet одинаковые задания.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>Шесть простаивающих серверов с 49 инструментами добавили к запросу 596 токенов: Claude Code по умолчанию включает tool search и передаёт только имена. С <code>ENABLE_TOOL_SEARCH=false</code> те же серверы заняли 7185 токенов.</li><li>Обычные задания оба варианта выполнили без ошибок, по 20 из 20. На Sonnet CLI вышел примерно на 9% дешевле, на Haiku цена совпала.</li><li>Закрыть все дубли и оставить к ним комментарии через CLI оказалось на 22% дешевле: агент собрал цикл в одной команде, а через MCP каждый шаг был отдельным вызовом.</li><li>Когда MCP-сервер не запустился, агент сам нашёл CLI и закончил работу. Зависший сервер отнял около 30 секунд до первого шага.</li><li>Автор оставляет MCP для удалённых сервисов с авторизацией, клиентов без shell и раздельных прав на инструменты.</li><li>Ограничение: выборка маленькая, по два запуска на сочетание, а в тесте отказов по одному на модель. Измерен только Claude Code 2.1.302, простаивающие серверы были заглушками.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Запустите <code>claude -p "Reply with just the word OK." --model haiku --output-format json --strict-mcp-config --mcp-config servers.json</code> с пустым конфигом и со своими серверами.</li><li>Сложите в ответе <code>input_tokens</code>, <code>cache_creation_input_tokens</code> и <code>cache_read_input_tokens</code>, затем сравните суммы. Повторите с <code>ENABLE_TOOL_SEARCH=false</code>.</li><li>Выберите локальный MCP-сервер, у которого есть CLI, и дайте агенту пакетную задачу обоими способами.</li><li class="measure">Метрика: сколько входных токенов добавляют ваши серверы, число шагов и цена пакетной задачи.</li></ul></div>
+      <figure><div class="shot" data-full="assets/img-1.png" data-fw="1400" data-fh="760" data-href="https://hackernoon.com/mcp-vs-cli-for-ai-agents-what-70-claude-code-runs-actually-showed" data-cap="Сколько токенов добавляют серверы, которые агент не вызывает. С tool search — 179, 360 и 596, без него — 2544, 4673 и 7185 для одного, трёх и шести серверов."><img src="assets/img-1.png" alt="Столбчатый график: токены, которые добавляют 1, 3 и 6 простаивающих MCP-серверов с tool search и без него" width="1400" height="760" style="width:min(100%,700px)" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span></div><figcaption><b>На картинке:</b> сколько токенов добавляют серверы, которые агент не вызывает. С tool search — 179, 360 и 596, без него — 2544, 4673 и 7185 для одного, трёх и шести серверов.</figcaption></figure>
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/mcp-vs-cli-for-ai-agents-what-70-claude-code-runs-actually-showed" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a><a class="src" href="https://github.com/turman17/mcp-vs-cli-experiment" target="_blank" rel="noopener">Репозиторий эксперимента</a></div>
+    </article>
+    <article class="trick rv" id="trick-2" data-card-id="worktrees-let-ai-agents-work-in-parallel-your-repo-m-0911734">
+      <div class="trick-head"><span class="tnum">02</span><h3>Параллельные агенты в git worktree: почему нельзя делать симлинк на node_modules</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/worktrees-let-ai-agents-work-in-parallel-your-repo-may-not-be-ready-and-your-head-cant-keep-up" target="_blank" rel="noopener">✍ Social Discovery Group</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈15 мин</span><span class="cat">git-worktree</span><span class="cat">claude-code</span><span class="cat">monorepo</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Чтобы вести несколько задач сразу, автор даёт каждому агенту свой git worktree — отдельную рабочую папку того же репозитория. В монорепо на 900 тысяч строк выяснилось, что зависимости в новой папке надо ставить заново, а быстрый обход через симлинк незаметно подменяет код.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>В Yarn workspaces внутренние пакеты лежат в <code>node_modules</code> относительными ссылками. Если сама папка — симлинк на основную копию, импорты <code>@scope/commons</code> и <code>@scope/data</code> ведут туда же, а не в worktree.</li><li>По словам автора, из-за этого тесты и <code>tsc</code> проверяют старую версию соседнего пакета. Часть импортов при этом берётся из worktree, поэтому ошибку трудно заметить.</li><li>Рабочий вариант — обычная установка: <code>yarn install --frozen-lockfile --prefer-offline</code>, без <code>--ignore-scripts</code>. С прогретым кэшем она занимает около трёх минут.</li><li>Если <code>git worktree add</code> вернул ошибку, папка может уже существовать: команда передаёт наружу код hook <code>post-checkout</code>. У автора так падал husky 4 без установленных зависимостей.</li><li>Ограничение: команды проверены на Yarn 1 и husky 4. Рост продуктивности автор не измерял, а правило в <code>CLAUDE.md</code> не гарантирует, что агент останется в своей папке.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Посмотрите <code>git worktree list</code> и уберите записи об удалённых папках командой <code>git worktree prune</code>.</li><li>В новом worktree установите зависимости и выполните <code>node -p "require.resolve('@scope/commons')"</code>, подставив свой внутренний пакет. Путь должен вести в текущую папку.</li><li>Добавьте в <code>CLAUDE.md</code> три правила из статьи: работать только в текущем каталоге, ставить зависимости перед тестами и коммитом, не делать симлинк <code>node_modules</code>.</li><li class="measure">Метрика: доля внутренних пакетов, чей путь ведёт в текущий worktree. Нужны все 100%.</li></ul></div>
+      
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/worktrees-let-ai-agents-work-in-parallel-your-repo-may-not-be-ready-and-your-head-cant-keep-up" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a><a class="src" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Orca, менеджер worktree</a></div>
+    </article>
+    <article class="trick rv" id="trick-3" data-card-id="i-tested-tanstack-oracles-against-five-bugs-my-unit--b4f65d5">
+      <div class="trick-head"><span class="tnum">03</span><h3>Человек пишет правила, агент — проверки: TanStack Oracles нашёл пять багов за зелёными тестами</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/i-tested-tanstack-oracles-against-five-bugs-my-unit-tests-missed" target="_blank" rel="noopener">✍ Ishank Choudhary</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈10 мин</span><span class="cat">ai-testing</span><span class="cat">typescript</span><span class="cat">property-testing</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Агент пишет код быстрее, чем его успевают читать, а ошибки прячутся на границах. Автор взял свой кэш с TTL и вытеснением LRU, подсадил пять багов и сравнил обычные тесты с библиотекой <code>@tanstack/oracles</code>. В ней человек утверждает законы поведения, а агент строит генераторы и простую эталонную модель.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>Двенадцать юнит-тестов дали 100% покрытия строк и не поймали ни одного из пяти багов. Оракул поймал все пять.</li><li>Закон — обычная фраза, например: запись с TTL 10 мс исчезает ровно через 10 мс. Библиотека генерирует последовательности операций и сверяет код с моделью на каждом шаге.</li><li>Модель не должна повторять алгоритм продакшен-кода, иначе унаследует его ошибки. Её автор проверял тщательнее всего.</li><li>Один баг пережил 600 случайных историй. Его нашла история, построенная вручную: заполнить кэш, перезаписать старейший ключ, вызвать вытеснение.</li><li>Команда <code>oracle-gaps</code> слегка меняет код и показывает, какие изменения проверки не замечают. В итоге оракул поймал 48 из 48 мутаций, юнит-тесты — 39.</li><li>Ограничение: это один модуль на 86 строк с багами самого автора. Репозитория нет, версия пакета 0.0.6, нужны TypeScript и Vitest.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Возьмите небольшой TypeScript-модуль с состоянием: кэш, rate limiter или очередь повторов.</li><li>Дайте агенту skill <code>oracles-explore</code> и попросите предложить законы. Утвердите 3–5 из них сами и отдельно прочитайте модель.</li><li>Когда оракул готов, запустите <code>npx oracle-gaps --package . --source src/cache.ts --config vitest.oracle.config.ts</code> со своими путями и закройте найденные пробелы.</li><li class="measure">Метрика: сколько мутаций одного и того же кода ловят оракул и ваши юнит-тесты.</li></ul></div>
+      
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/i-tested-tanstack-oracles-against-five-bugs-my-unit-tests-missed" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a><a class="src" href="https://github.com/TanStack/oracles" target="_blank" rel="noopener">TanStack Oracles</a><a class="src" href="https://raw.githubusercontent.com/TanStack/oracles/main/packages/oracles/skills/oracles-explore/SKILL.md" target="_blank" rel="noopener">Skill explore</a></div>
+    </article>
+    <article class="trick rv" id="trick-4" data-card-id="i-stress-tested-renders-new-ai-agent-infrastructure">
+      <div class="trick-head"><span class="tnum">04</span><h3>Агент чинит красный тест в песочнице и ждёт метку человека перед PR</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/i-stress-tested-renders-new-ai-agent-infrastructure" target="_blank" rel="noopener">✍ Ishank Choudhary</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈14 мин</span><span class="cat">coding-agents</span><span class="cat">sandbox</span><span class="cat">workflows</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Агенту, который правит чужой код, нужны три вещи: одноразовая машина, сохранение шагов при сбое и дешёвое ожидание человека. Автор собрал такого агента на Render: Workflows хранит результат каждого шага, Sandbox запускает тесты, Gemini предлагает правки.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>Модель работает снаружи песочницы, поэтому ключ API внутрь не попадает. Песочница применяет правки и запускает тесты, до пяти попыток.</li><li>После зелёных тестов агент сохраняет патч, гасит песочницу и открывает issue. Метка <code>approved-to-pr</code> разрешает открыть PR, <code>rejected</code> останавливает работу. Во время ожидания процесс спит и не занимает машину.</li><li>Из 25 настоящих багов в небольших JS-пакетах агент довёл до зелёных тестов 17. Семь случаев оборвались на квотах бесплатного Gemini, десять автор перезапускал на другой модели.</li><li>Снимок готовой песочницы сократил путь до первого запуска тестов с 26,5 до 4,3 секунды (медианы).</li><li>Локально убитый процесс продолжил работу с сохранённого шага, а на серверах Render весь запуск упал, хотя повторы были настроены. На обычное исключение повтор сработал.</li><li>Ограничение: нужны аккаунт Render с привязанной картой, ключ Gemini и доступ к GitHub. Sandboxes пока в бете.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Склонируйте репозиторий агента, настройте переменные по README и запустите <code>render workflows dev -- npm start</code>.</li><li>Дайте агенту ветку с одним падающим тестом и пройдите путь до issue с меткой.</li><li>Для своего агента можно перенести сам порядок: сохранить патч, освободить машину, потом ждать человека. На других платформах автор это не проверял.</li><li class="measure">Метрика: доля случаев с зелёными тестами и поведение после <code>process.exit(137)</code> посреди шага локально и на сервере.</li></ul></div>
+      
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/i-stress-tested-renders-new-ai-agent-infrastructure" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a><a class="src" href="https://github.com/IshankDev/render-fix-my-tests-agent" target="_blank" rel="noopener">Репозиторий агента</a></div>
+    </article>
+    <article class="trick rv" id="trick-5" data-card-id="our-claude-seats-delivered-16x-their-cost-in-api-equ-33bceb9">
+      <div class="trick-head"><span class="tnum">05</span><h3>Сколько стоила бы ваша работа в Claude Code по ценам API: скрипт по локальным логам</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/our-claude-seats-delivered-16x-their-cost-in-api-equivalent-usage" target="_blank" rel="noopener">✍ Mo. Abubakar Lala</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈9 мин</span><span class="cat">claude-code</span><span class="cat">cost</span><span class="cat">python</span></div>
+      <div class="about"><div class="lab">О чём</div><p>По счёту за подписку не видно, много ли через неё прошло работы. Автор читает локальные логи Claude Code, переводит токены в доллары по прайсу API и делит на стоимость места. Код короткого скрипта на Python приведён в статье.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>Логи лежат в <code>~/.claude/projects/</code> в формате JSON Lines. Скрипт берёт из них только счётчики токенов, тексты не читает.</li><li>Один ответ модели записывается в лог несколько раз. Простая сумма строк завысила output на ноутбуке автора в 2,7 раза, поэтому вызовы надо различать по паре ID сообщения и ID запроса.</li><li>Запись в часовой кэш дороже записи в пятиминутный. Когда автор учёл это на одной машине, сумма выросла примерно на 18%.</li><li>За 30 дней команда сделала работы на 36 820 долларов по прайсу при счёте за места 2305,50 доллара, то есть примерно в 16 раз больше.</li><li>Ограничение: это стоимость по прайсу, а не экономия. Часть мест не измерена, учтён только Claude Code. В этой сумме запись в кэш посчитана по дешёвому тарифу. Пример цен снят 12 ноября, сверьте их заново.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Скопируйте скрипт со страницы статьи в <code>seat_yield.py</code>. Составьте <code>prices.json</code> с текущими ценами и теми ID моделей, которые есть в ваших логах.</li><li>Запустите <code>python seat_yield.py prices.json 125 30</code>, заменив 125 на цену своего места за 30 дней.</li><li>Посчитайте отношение числа строк с <code>usage</code> к числу уникальных вызовов: оно покажет, насколько врёт простая сумма.</li><li class="measure">Метрика: стоимость работы по прайсу, делённая на цену места, и доля чтений из кэша в токенах.</li></ul></div>
+      <figure><div class="shot" data-full="assets/img-5.png" data-fw="1400" data-fh="600" data-href="https://hackernoon.com/our-claude-seats-delivered-16x-their-cost-in-api-equivalent-usage" data-cap="Работа команды по прайсу API (36 820 долларов) рядом со счётом за места (2305,50 доллара) за одни и те же 30 дней. Автор подписал график: это объём работы, а не сэкономленные деньги."><img src="assets/img-5.png" alt="Два горизонтальных столбца: работа по ценам API 36 820 долларов и счёт за места 2305,50 доллара" width="1400" height="600" style="width:min(100%,700px)" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span></div><figcaption><b>На картинке:</b> работа команды по прайсу API (36 820 долларов) рядом со счётом за места (2305,50 доллара) за одни и те же 30 дней. Автор подписал график: это объём работы, а не сэкономленные деньги.</figcaption></figure>
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/our-claude-seats-delivered-16x-their-cost-in-api-equivalent-usage" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a></div>
+    </article>
+    <article class="trick rv" id="trick-6" data-card-id="the-hidden-security-risk-of-telling-ai-to-never-ask-again">
+      <div class="trick-head"><span class="tnum">06</span><h3>«Больше не спрашивать» в Claude Code сохраняет команду вместе с паролем</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/the-hidden-security-risk-of-telling-ai-to-never-ask-again" target="_blank" rel="noopener">✍ Samuel Oladipupo</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈6 мин</span><span class="cat">ai-security</span><span class="cat">claude-code</span><span class="cat">secrets</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Агент просит разрешения на команду, вы отвечаете «да, и больше не спрашивай». Claude Code записывает точную команду в <code>.claude/settings.local.json</code>. Если в ней был пароль к базе, он тоже окажется в файле, а файл иногда попадает в публичный репозиторий.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>Компания Apiiro нашла на публичном GitHub 104 185 таких файлов, в 1122 были настоящие секреты.</li><li>Секреты копятся постепенно: они есть в каждом десятом файле больше 8 КБ и меньше чем в одном из 500 файлов до 500 байт.</li><li>Claude Code добавляет файл в глобальный gitignore. Это не помогает, если папка стала репозиторием позже, проект склонирован на другую машину или файл уже закоммичен.</li><li>Сканеры ищут знакомые форматы ключей и пропускают пароль внутри команды, например после <code>PGPASSWORD=</code>. Из 1122 файлов 215 не заметили ни gitleaks, ни TruffleHog.</li><li>Ограничение: цифры взяты из исследования Apiiro, своих замеров у автора нет. Готовых команд поиска и правила для сканера в статье тоже нет.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Проверьте историю репозитория. Автор команду не даёт, предлагаем такую: <code>git log --all --oneline -- .claude/settings.local.json .claude/settings.json</code>.</li><li>Если нашли секрет, сначала отзовите его, потом чистите файл. Удаление не убирает секрет из истории, форков и клонов.</li><li>Добавьте файл в <code>.gitignore</code> самого репозитория. Вместо паролей пишите <code>$DB_URL</code>, а разрешайте шаблоны вроде <code>Bash(npm run:*)</code>.</li><li class="measure">Метрика: число сохранённых разрешений с паролем или токеном внутри. После чистки должно быть ноль.</li></ul></div>
+      
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/the-hidden-security-risk-of-telling-ai-to-never-ask-again" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a><a class="src" href="https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again" target="_blank" rel="noopener">Исследование Apiiro</a></div>
+    </article>
+    <article class="trick rv" id="trick-7" data-card-id="how-i-built-an-mcp-server-that-lets-a-vc-firm-query--1dfffd1">
+      <div class="trick-head"><span class="tnum">07</span><h3>MCP-сервер, который проверяет ссылки на источники и не пишет в CRM без предпросмотра</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/how-i-built-an-mcp-server-that-lets-a-vc-firm-query-its-own-records-with-citations" target="_blank" rel="noopener">✍ Patrick Blumenthal</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈10 мин</span><span class="cat">mcp</span><span class="cat">rag</span><span class="cat">typescript</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Инвестиционная команда спрашивает Claude о компаниях, а ответы лежат в CRM, Google Drive и заметках встреч. Автор сделал MCP-сервер на TypeScript: под каждый частый вопрос есть свой инструмент, факты собирает код, а запись в CRM проходит отдельную проверку.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>Каждый факт в сводке несёт маркер <code>[N]</code>. Функция <code>assertCitationsValid()</code> роняет вызов, если маркер ни на что не ссылается. Верность самого факта она не проверяет.</li><li>Поиск похожих компаний: Cohere дописывает к запросу 10–15 терминов, Voyage строит эмбеддинги, <code>sqlite-vec</code> находит ближайшие записи, reranker их пересортировывает.</li><li>Если имя не нашлось, сервер ищет по первым буквам и предлагает вариант с разницей до двух правок. Иначе опечатка выглядела бы как «мы с ними не работали».</li><li>Инструмент записи сначала возвращает предпросмотр и одноразовый токен на 30 минут. Изменили поле — токен не подходит. Сервер гарантирует предпросмотр, но не согласие пользователя.</li><li>Среди 12 контрольных вопросов есть несуществующая компания: правильный ответ — «записи нет» и ноль ссылок.</li><li>Ограничение: репозитория нет, код токена описан только словами, качество поиска в цифрах не раскрыто.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Добавьте в свой MCP-сервер или RAG проверку маркеров: лишний <code>[N]</code> должен завершать вызов ошибкой.</li><li>Сделайте у инструмента записи <code>confirm=false</code> по умолчанию и подписанный токен предпросмотра. Проверьте три случая: нет токена, изменено поле, токен уже использован.</li><li>Напишите десять контрольных вопросов к своим данным и включите в них объект, которого там нет.</li><li class="measure">Метрика: доля контрольных вопросов с верным ответом и число записей, прошедших без предпросмотра. Второе должно быть нулём.</li></ul></div>
+      <figure><div class="shot" data-full="assets/img-7.png" data-fw="1600" data-fh="1000" data-href="https://hackernoon.com/how-i-built-an-mcp-server-that-lets-a-vc-firm-query-its-own-records-with-citations" data-cap="Путь одного вопроса. Claude обращается к серверу по MCP, внутри — инструменты, поиск, проверка ссылок и защита записи, справа — CRM, документы, заметки и рыночные данные."><img src="assets/img-7.png" alt="Схема Draper Brain: Claude обращается к MCP-серверу с инструментами, поиском, проверкой ссылок и защитой записи" width="1600" height="1000" style="width:min(100%,800px)" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span></div><figcaption><b>На картинке:</b> путь одного вопроса. Claude обращается к серверу по MCP, внутри — инструменты, поиск, проверка ссылок и защита записи, справа — CRM, документы, заметки и рыночные данные.</figcaption></figure>
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/how-i-built-an-mcp-server-that-lets-a-vc-firm-query-its-own-records-with-citations" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a></div>
+    </article>
+    <article class="trick rv" id="trick-8" data-card-id="improving-medical-literature-search-with-llm-assiste-3aadcdd">
+      <div class="trick-head"><span class="tnum">08</span><h3>LLM переписывает поисковый запрос: выдача лучше в среднем, но четверть запросов портится</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/improving-medical-literature-search-with-llm-assisted-query-reformulation" target="_blank" rel="noopener">✍ Shakti</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈6 мин</span><span class="cat">rag</span><span class="cat">query-rewriting</span><span class="cat">evals</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Человек пишет «canker sores», а в медицинских статьях стоит «aphthous stomatitis», и поиск по словам возвращает не то. Автор просит LLM перевести запрос на язык статей и сравнивает пять вариантов на открытом наборе NFCorpus: 323 запроса и 3633 аннотации.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>LLM возвращает JSON: намерение, 3–8 понятий и запрос из 8–20 терминов. Исходные слова идут в BM25 с полным весом, добавленные — с половинным.</li><li>Метрика первой страницы nDCG@10 выросла с 0,328 до 0,365. Если запрос полностью заменить, получается 0,355, зато полнота Recall@100 чуть выше.</li><li>Лучший вариант помог 119 запросам и ухудшил 82. Точный запрос «Serotonin» упал с 0,64 до 0,28: модель добавила соседние термины.</li><li>Проверка понятий по медицинскому словарю MeSH ухудшила лучший вариант: 0,346 вместо 0,365.</li><li>Ограничение: нет кода, промпта, названия модели и параметров BM25. Значимость разницы не проверена, с векторным поиском автор не сравнивал.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Скачайте NFCorpus, поднимите BM25 со стеммингом и получите свою базовую линию. У автора nDCG@10 равен 0,328.</li><li>Напишите промпт, который возвращает JSON с тремя полями. Добавьте новые термины к исходным словам с весом 0,5 и отдельно проверьте полную замену.</li><li>Сравните результат по каждому запросу и прочитайте ухудшенные. Идею не переписывать точные термины автор предлагает, но не измерял.</li><li class="measure">Метрика: nDCG@10 и Recall@100 вместе с числом улучшенных и ухудшенных запросов.</li></ul></div>
+      
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/improving-medical-literature-search-with-llm-assisted-query-reformulation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a></div>
+    </article>
+    <article class="trick rv" id="trick-9" data-card-id="document-extraction-without-the-cloud-running-it-on--3d4f2b0">
+      <div class="trick-head"><span class="tnum">09</span><h3>Поля из PDF на ноутбуке через Ollama и проверка, нужен ли скрипту интернет</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/document-extraction-without-the-cloud-running-it-on-a-mac-with-a-local-model" target="_blank" rel="noopener">✍ Nutrient</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈7 мин</span><span class="cat">local-llm</span><span class="cat">ollama</span><span class="cat">document-ai</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Счета и договоры не всегда можно отправлять в облако. Компания Nutrient показывает, как её Python SDK извлекает поля из PDF с локальной моделью <code>qwen2.5vl:7b</code> в Ollama, а затем запускает скрипт с закрытой внешней сетью.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>Модель весит 6 ГБ и помещается в 16 ГБ памяти. Тест шёл на MacBook Pro с M1 Pro.</li><li>На вымышленном счёте из одной страницы совпали все 30 значений, включая отрицательную строку возврата. Каждое значение приходит с номером страницы и координатами.</li><li>Первый запуск занял около четырёх с половиной минут из-за загрузки ресурсов, следующие — 38–52 секунды.</li><li>Профиль <code>sandbox-exec</code> запрещает скрипту исходящую сеть, кроме порта 11434 и unix-сокетов. Извлечение прошло за 40 секунд с тем же результатом.</li><li>Ограничение: статью написал производитель SDK, для продакшена нужна лицензия. Сканы и длинные договоры не проверены. Сама Ollama работала вне песочницы, а <code>sandbox-exec</code> есть только в macOS.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Выполните <code>brew install ollama && brew services start ollama</code>, затем <code>ollama pull qwen2.5vl:7b</code> и <code>pip install nutrient-sdk</code>. Запустите скрипт из статьи на своём счёте.</li><li>Сохраните профиль из статьи в <code>localonly.sb</code> и после первой загрузки выполните <code>sandbox-exec -f localonly.sb python run_local.py</code>.</li><li>Тем же профилем можно проверить другой «локальный» инструмент: поменяйте порт и посмотрите, что сломается.</li><li class="measure">Метрика: доля верных полей на десяти своих документах и успешный прогон с закрытой сетью.</li></ul></div>
+      <figure><div class="shot" data-full="assets/img-9.png" data-fw="1600" data-fh="900" data-href="https://hackernoon.com/document-extraction-without-the-cloud-running-it-on-a-mac-with-a-local-model" data-cap="Внешний запрос в песочнице падает, а скрипт с тем же профилем получает номер, дату, шесть строк и итог счёта. Внизу отмечено: 30 из 30 значений верны."><img src="assets/img-9.png" alt="Терминал: curl к внешнему сайту заблокирован, скрипт извлечения в той же песочнице выдаёт поля счёта" width="1600" height="900" style="width:min(100%,800px)" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span></div><figcaption><b>На картинке:</b> внешний запрос в песочнице падает, а скрипт с тем же профилем получает номер, дату, шесть строк и итог счёта. Внизу отмечено: 30 из 30 значений верны.</figcaption></figure>
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/document-extraction-without-the-cloud-running-it-on-a-mac-with-a-local-model" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a><a class="src" href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a></div>
+    </article>
+    <article class="trick rv" id="trick-10" data-card-id="five-rules-for-building-a-reliable-ai-assisted-devel-0121fb7">
+      <div class="trick-head"><span class="tnum">10</span><h3>Процесс для команды с агентами: сначала тест с багом, потом правка, push делает человек</h3></div>
+      <div class="who"><a class="au" href="https://hackernoon.com/five-rules-for-building-a-reliable-ai-assisted-development-workflow" target="_blank" rel="noopener">✍ MattLeads</a><span class="src-tag">HackerNoon</span><span class="rt">⏱ ≈11 мин</span><span class="cat">ai-coding</span><span class="cat">git</span><span class="cat">code-review</span></div>
+      <div class="about"><div class="lab">О чём</div><p>Агенты открывают PR быстрее, чем команда успевает их проверять. Автор переносит контроль в git: правила лежат в файлах проекта, каждая задача идёт в своём worktree, а отправить код может только человек.</p></div>
+      <div class="key"><div class="lab">🔑 Главное</div><ul><li>В <code>CLAUDE.md</code> или <code>AGENTS.md</code> держат 10–20 рабочих правил: ветки, команда тестов, запретные каталоги, запрет на push.</li><li>Первый коммит содержит падающий тест или скрипт с записанным выводом. Ревьюер может открыть этот коммит и увидеть баг до правки.</li><li>Первое ревью делает новая сессия агента. Ей дают только diff и issue, без выводов сессии, которая писала код.</li><li>Hook <code>PreToolUse</code> проверяет команды до запуска и отклоняет push, merge в защищённую ветку и обращения к продакшену.</li><li>Уточнение редакции: в статье сказано, что команду блокирует любой ненулевой код. По документации Claude Code для этого нужен код 2, а при других кодах команда по умолчанию выполнится.</li><li>Ограничение: скрипта для hook в статье нет, эффект процесса не измерен. Hook на <code>Bash</code> не мешает агенту править файлы другими инструментами.</li></ul></div>
+      <div class="try"><div class="try-lab">⚡ Попробовать за вечер</div><ul><li>Создайте отдельную папку под задачу: <code>git worktree add ../repo-task-123 -b task-123</code>. Попросите агента первым коммитом добавить падающий тест.</li><li>Подключите <code>PreToolUse</code> с matcher <code>Bash</code> и напишите <code>scripts/agent-guard.sh</code>: он читает JSON из stdin и завершается с кодом 2 на <code>git push</code>.</li><li>Отдайте diff и issue новой сессии и попросите назвать входные данные, на которых код сломается.</li><li class="measure">Метрика: hook останавливает <code>git push</code> в тестовом репозитории, а первый коммит воспроизводит баг.</li></ul></div>
+      <figure><div class="shot" data-full="assets/img-10.jpg" data-fw="1280" data-fh="856" data-href="https://hackernoon.com/five-rules-for-building-a-reliable-ai-assisted-development-workflow" data-cap="Схема справа. В worktree агент добавляет падающий тест, делает правку и останавливается с отчётом. Дальше идут ревью новым агентом, человеком и CI, а push и merge выполняет человек."><img src="assets/img-10.jpg" alt="Обложка со схемой: от main отходит worktree агента с тестом, правкой и отчётом, затем три ревью и merge человеком" width="1280" height="856" style="width:min(100%,640px)" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span></div><figcaption><b>На картинке:</b> схема справа. В worktree агент добавляет падающий тест, делает правку и останавливается с отчётом. Дальше идут ревью новым агентом, человеком и CI, а push и merge выполняет человек.</figcaption></figure>
+      <div class="links"><span class="lk">🔗</span><a class="src" href="https://hackernoon.com/five-rules-for-building-a-reliable-ai-assisted-development-workflow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Read on HackerNoon</a><a class="src" href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Документация hooks</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="watch" class="wrap">
+  <div class="shead rv"><span class="num">💬</span><h2>На что обратить внимание</h2></div>
+  <p class="lead rv">Статьи, которые стоит держать в голове, хотя в карточки они не прошли: тема на краю AI-инженерии, сценарий держится на авторском инструменте или своих замеров нет.</p>
+  <div class="watch">
+    <div class="watch-item rv">
+      <h4><span class="em">🛡️</span> Watchtower: фильтр внешнего текста перед агентом без вызовов модели</h4>
+      <div class="who"><a class="au" href="https://hackernoon.com/autonomous-agents-are-already-working-jobs-who-verifies-what-they-read" target="_blank" rel="noopener">✍ Devin Rico</a><span class="src-tag">HackerNoon</span></div>
+      <p>Фильтр убирает скрытый HTML, ищет шаблоны инъекций и проверяет содержимое base64. По данным автора, он сдержал 18 ловушек и нормально обработал два безвредных файла. Карточкой не стал: 20 декабря ссылка на репозиторий из статьи отвечала 404, и запустить тест было нельзя.</p>
+      <a class="src" href="https://hackernoon.com/autonomous-agents-are-already-working-jobs-who-verifies-what-they-read" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+    <div class="watch-item rv">
+      <h4><span class="em">🗂️</span> Как разрезать 25 страниц скана на отдельные документы и проверить границы</h4>
+      <div class="who"><a class="au" href="https://hackernoon.com/your-ai-agent-vs-30-years-of-scanned-archives" target="_blank" rel="noopener">✍ Nutrient</a><span class="src-tag">HackerNoon</span></div>
+      <p>API самой Nutrient нашёл 11 из 13 границ и не придумал лишних. Обе пропущенные стоят сразу после сопроводительного листа и получили низкие оценки, поэтому окно ручной проверки их тоже не ловит. Тест один, на вымышленном файле и платном сервисе автора статьи.</p>
+      <a class="src" href="https://hackernoon.com/your-ai-agent-vs-30-years-of-scanned-archives" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+    <div class="watch-item rv">
+      <h4><span class="em">⚡</span> Qwen4 35B-A3B с миллионом токенов в кэше: 142 токена в секунду на 24 ГБ</h4>
+      <div class="who"><a class="au" href="https://hackernoon.com/running-qwen4-at-142-tokens-per-second-with-a-million-token-context-on-a-24gb-gpu" target="_blank" rel="noopener">✍ Michał Piszczek</a><span class="src-tag">HackerNoon</span></div>
+      <p>Автор меряет скорость на заполненном контексте. С 2 тысяч до миллиона токенов она упала со 166 до 142 токенов в секунду, но первое заполнение заняло 14,2 минуты. Команд запуска и ссылок на свой форк llama.cpp и квант в статье нет.</p>
+      <a class="src" href="https://hackernoon.com/running-qwen4-at-142-tokens-per-second-with-a-million-token-context-on-a-24gb-gpu" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+    <div class="watch-item rv">
+      <h4><span class="em">🔐</span> Инъекцию в промпт ограничивают схемой ответа и правами пользователя</h4>
+      <div class="who"><a class="au" href="https://hackernoon.com/prompt-injection-isnt-a-prompt-problem-designing-llm-features-that-survive-hostile-input" target="_blank" rel="noopener">✍ AJAY KUMAR</a><span class="src-tag">HackerNoon</span></div>
+      <p>Модель может выбрать только действие из списка, код сверяет номер тикета, а инструмент проверяет права того, от чьего имени запущен. Есть примеры на Pydantic и список инъекций для CI. Результатов проверки автор не приводит.</p>
+      <a class="src" href="https://hackernoon.com/prompt-injection-isnt-a-prompt-problem-designing-llm-features-that-survive-hostile-input" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="wrap">
+  <div class="shead rv"><span class="num">🎯</span><h2>Мой план на эту неделю</h2></div>
+  <p class="lead rv">Три действия из карточек выше, которые реально внедрить за неделю.</p>
+  <div class="checks"><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Сделать:</b> проверить историю репозиториев на <code>.claude/settings.local.json</code> и убрать пароли из разрешений.</div><span class="when">до 22 дек</span></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Сделать:</b> измерить, сколько токенов добавляют свои MCP-серверы с tool search и без него.</div><span class="when">до 24 дек</span></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Сделать:</b> поставить hook, который останавливает <code>git push</code> агента кодом 2, и проверить его на тестовом репозитории.</div><span class="when">до 26 дек</span></div></div>
+</section>
+
+<section class="wrap">
+  <div class="shead rv"><span class="num">#</span><h2>Метаданные</h2></div>
+  <div class="meta rv">
+    <div><b>сгенерировано</b> 2026-12-20T01:28:28.877352Z</div>
+    <div><b>окно</b> 2026-12-14 — 2026-12-20 (7 дней)</div>
+    <div><b>отсканировано / в дайджест</b> 193 / 14</div>
+    <div><b>источник</b> поисковый индекс HackerNoon, неделя целиком; полный текст из страниц статей</div>
+    <div><b>покрытие окна</b> полное на момент сбора, отказов при сборе: 0</div>
+    <div><b>счётчик прочтений</b> есть у 175 из 193 статей (у статей моложе двух суток его ещё нет)</div>
+  </div>
+</section>
+
+<footer>
+  HackerNoon Weekly Digest <b>2026-12-20</b> · собрано из поискового индекса HackerNoon.<br>
+  Только практические AI/agent/LLM-статьи. <span style="opacity:.6">о чём → главное → попробуй</span>
+</footer>
+
+<div id="lb">
+  <span class="close">×</span>
+  <img id="lbimg" src="" alt="">
+  <div class="lbcap" id="lbcap"></div>
+  <a class="lbbtn" id="lbbtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/></svg>Открыть статью</a>
+</div>
+<script>
+(function(){
+  var prog=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;prog.style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  var navlinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var secs=navlinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navlinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s);});
+
+  // lightbox: data-full = картинка, data-href = статья
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap'),lbbtn=document.getElementById('lbbtn');
+  document.querySelectorAll('.shot[data-full]').forEach(function(s){
+    s.addEventListener('click',function(){
+      lbimg.src=s.getAttribute('data-full');var fw=+s.getAttribute('data-fw')||0,fh=+s.getAttribute('data-fh')||0;lbimg.style.maxWidth=fw?'min(94vw,'+(fw/2)+'px)':'';lbimg.style.maxHeight=fh?'min(80vh,'+(fh/2)+'px)':'';
+      lbcap.textContent=s.getAttribute('data-cap')||'';
+      var href=s.getAttribute('data-href');
+      if(href){lbbtn.href=href;lbbtn.style.display='inline-flex';}else{lbbtn.style.display='none';}
+      lb.classList.add('on');
+    });
+  });
+  function close(){lb.classList.remove('on');lbimg.src='';}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('close'))close();});
+  lbbtn.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  document.querySelectorAll('.check').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('done');});});
+})();
+</script>
+</body>
+</html>
